@@ -18,7 +18,7 @@ Open `http://127.0.0.1:8080`. You can:
 - Configure a single **Destination** (HTTPS or Syslog TLS), including **dry run** (print only)
 - **Start** / **Stop** generation
 
-State is persisted to `LOG_GENERATOR_STATE_PATH` (default: `./.log_generator_state.json`; in Docker: `/data/state.json`).
+State is persisted to `LOG_GENERATOR_STATE_PATH` (default: `./.log_generator_state.json`; in Docker: `/data/state.json`). That file is listed in `.gitignore` so UI changes are not committed. If you ever pointed the state file at `./state.json` or `./data/`, those paths are ignored too.
 
 ## Docker
 
@@ -56,6 +56,10 @@ Match the **Source** type in Cribl (HEC-compatible HTTP, Raw HTTP, Syslog/TLS) t
 ## Security
 
 Do not commit secrets. Prefer environment variables in YAML (`${VAR_NAME}`) or set headers in the UI (stored in state on disk—protect the state file).
+
+**Git:** If a state file was committed before it was ignored, stop tracking it (keep the local file):
+
+`git rm --cached --ignore-unmatch .log_generator_state.json state.json` then commit.
 
 ## License
 

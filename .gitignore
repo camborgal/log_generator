@@ -8,4 +8,8 @@ build/
 *.egg-info/
 .env
 config.local.yaml
+
+# UI / runtime state (destinations, streams, secrets in headers—never commit)
 .log_generator_state.json
+/state.json
+/data/
