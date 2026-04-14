@@ -1,0 +1,12 @@
+services:
+  log-generator:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      LOG_GENERATOR_STATE_PATH: /data/state.json
+    volumes:
+      - log-generator-data:/data
+
+volumes:
+  log-generator-data:

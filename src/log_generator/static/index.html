@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log Generator</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <h1>Log Generator</h1>
+        <p class="muted">Built-in samples · configure destination · run streams</p>
+      </div>
+      <div class="toolbar">
+        <span id="run-badge" class="badge badge-off">Stopped</span>
+        <button type="button" id="btn-start" class="primary">Start</button>
+        <button type="button" id="btn-stop" class="danger" disabled>Stop</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Destination</h2>
+        <form id="form-destination" class="form">
+          <label>
+            Transport
+            <select name="transport" id="dest-transport">
+              <option value="https">HTTPS</option>
+              <option value="syslog_tls">Syslog (TLS)</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="dry_run" id="dest-dry-run" checked />
+            Dry run (print only, no network)
+          </label>
+
+          <div id="box-https" class="subform">
+            <label>
+              URL
+              <input type="url" name="url" id="https-url" placeholder="https://ingest.example/hec" autocomplete="off" />
+            </label>
+            <label>
+              Body mode
+              <select name="body_mode" id="https-body-mode">
+                <option value="raw_line">raw_line</option>
+                <option value="ndjson_batch">ndjson_batch</option>
+                <option value="hec_event">hec_event</option>
+              </select>
+            </label>
+            <label>
+              Authorization header (optional)
+              <input type="text" name="authorization" id="https-auth" placeholder="Splunk ${CRIBL_HEC_TOKEN}" autocomplete="off" />
+            </label>
+          </div>
+
+          <div id="box-syslog" class="subform hidden">
+            <label>
+              Host
+              <input type="text" name="host" id="syslog-host" placeholder="syslog.ingest.example.com" />
+            </label>
+            <label>
+              Port
+              <input type="number" name="port" id="syslog-port" value="6514" min="1" max="65535" />
+            </label>
+            <label class="check">
+              <input type="checkbox" name="insecure_skip_verify" id="syslog-insecure" />
+              Insecure TLS verify (lab only)
+            </label>
+          </div>
+
+          <button type="submit" class="secondary">Save destination</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Sample library</h2>
+        <p class="muted small">Select a preset to add as an active stream. (Remote catalog coming later.)</p>
+        <div id="library" class="library"></div>
+      </section>
+
+      <section class="panel wide">
+        <h2>Active streams</h2>
+        <div id="streams" class="streams"></div>
+        <p id="streams-empty" class="muted small">No streams yet. Add one from the library.</p>
+      </section>
+    </main>
+
+    <footer class="footer muted small">
+      <span id="state-path"></span>
+    </footer>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

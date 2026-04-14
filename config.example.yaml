@@ -1,0 +1,25 @@
+# Copy to config.yaml and set secrets via environment variables, e.g. ${CRIBL_HEC_TOKEN}
+
+transport: https
+
+samples:
+  repo_url: https://github.com/camborgal/log_samples.git
+  ref: main
+  # local_path: /path/to/log_samples   # optional: skip git, use checkout on disk
+
+https:
+  url: https://your-org.cribl.cloud:10200/path/to/hec
+  method: POST
+  body_mode: raw_line # raw_line | ndjson_batch | hec_event
+  verify: true
+  # ca_bundle: /path/to/custom-ca.pem
+  headers:
+    Authorization: "Splunk ${CRIBL_HEC_TOKEN}"
+
+# transport: syslog_tls
+# syslog_tls:
+#   host: your-syslog-ingest.example.com
+#   port: 6514
+#   sni: ""
+#   ca_file: ""
+#   insecure_skip_verify: false
